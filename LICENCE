@@ -1,0 +1,53 @@
+# Llicència d'Ús No Comercial i Atribució
+
+**Projecte de Realitat Virtual: Exposició de rellotges antics de paret**
+
+Copyright (c) 2026 Núria Prat Castells
+
+## 1. Abast
+
+Aquesta llicència s'aplica **només** al codi i als continguts creats per Núria Prat
+Castells per a aquest projecte (en endavant, el "Material propi"), com les pàgines
+web, els textos i el vídeo del mecanisme del rellotge de corda.
+
+## 2. Permisos
+
+Es concedeix permís, de manera gratuïta, a qualsevol persona que obtingui una còpia
+del Material propi per utilitzar-lo, copiar-lo, modificar-lo, fusionar-lo, publicar-lo
+i distribuir-lo, subjecte a les condicions següents:
+
+- **Atribució:** en totes les còpies o parts substancials s'ha d'incloure aquesta
+  llicència, reconèixer clarament l'autoria original i enllaçar el repositori original.
+- **Ús no comercial:** el Material propi i les obres que se'n derivin no es poden
+  vendre, llogar ni utilitzar amb fins comercials o per obtenir beneficis econòmics,
+  directes o indirectes, sense el consentiment previ per escrit de l'autora.
+
+## 3. Materials de tercers
+
+El projecte inclou fitxers d'altres autors que **no queden coberts per aquesta
+llicència**. Cadascun conserva els seus drets i les seves condicions d'ús. Entre ells:
+
+- Models 3D: AndreiVNK (2021), archived6216 (2020), dayoung.ko (2022) i
+  3D_Garbage (2025).
+- Textura dels bancs: North_Studio (2017).
+- La biblioteca A-Frame.
+
+La relació de fonts es pot consultar a la webgrafia del projecte. Alguns models i
+textures s'han modificat per adaptar-los al projecte.
+
+## 4. Ús d'intel·ligència artificial
+
+Les imatges dels escenaris s'han generat amb ChatGPT. Per al codi s'ha comptat amb
+l'ajuda de Gemini, ChatGPT i Claude.
+
+## 5. Context acadèmic
+
+Aquest és un treball acadèmic de l'assignatura de Realitat Virtual de la Universitat
+Oberta de Catalunya.
+
+## 6. Exempció de garantia
+
+EL MATERIAL S'OFEREIX "TAL COM ÉS", SENSE GARANTIA DE CAP MENA, EXPRESSA O IMPLÍCITA,
+INCLOSES, ENTRE D'ALTRES, LES DE COMERCIABILITAT, ADEQUACIÓ A UN PROPÒSIT PARTICULAR
+I NO INFRACCIÓ. EN CAP CAS L'AUTORA SERÀ RESPONSABLE DE CAP RECLAMACIÓ, DANY O ALTRA
+RESPONSABILITAT, CONTRACTUAL O EXTRACONTRACTUAL, DERIVADA DEL MATERIAL O DEL SEU ÚS.
