@@ -1,0 +1,49 @@
+<!-- Al final no és exàctament com l'havia descrit, però no se'n allunya massa.
+Hi ha hagut dificultats, i imprevistos amb els rellotges que no havia calculat i que van fer perdre molt de temps. Els models triats, alguns, no són, potser, els millors
+per representar cada model, però eren dels que es podien descarregar. Suposo que com es podrà ovservar, hi ha dos models que tenen el mateix funcionament, el de pèndol
+i el de corda, que la majoria dels de corda tenen pèndols. El que ha coincidit i que és el que té el segon mecanisme manual és el cucut, que, en comptes de funcionar
+amb corda girant una clau, funciona amb pesos, que fan que funcionin. I tots, en general, poden durar d'un a set/vuit dies.
+
+Com en algunes parts s'ha comentat, s'ha utilitzat Gemini, Chat GPT (amb el que s'han creat les imatges dels dos escenaris) i Claude, per corregir, millorar i depurar el codi.
+Han servit per poder aconseguir, també, animacions que veia molt complicades d'aconseguir sense haver de crear javascript a part.
+
+He tingut problemes i que encara no sé solucionar, de posar del dret la imatge del portal. Girant-ho de tots els costats i es veuen igual, com del revés, però ja no ho he tocat
+més.
+També, es podrà veure que tots els textos no porten accents ni hi apareix la lletra Ç, perquè <a-frame> no ho suporta i s'havia de generar una tipografia amb els accents
+i que ho pogués suportar, per això, al veure-ho tant complicat es va decidir no posar-los.
+
+Les animacions, en algun moment, costen que s'activin, o no s'acaben de fer correctament, però va a moments. Els rellotges estan en caixes invisibles que també contenen
+la informació que apareix quan s'apropen. com que aquesta es troba als dos costats dels rellotges, doncs són grans, i en algun moment és possible que es comenci a activar
+una animació d'un rellotge que no correspon (com el Cucut, que al tenir els pesos tant llargs, la caixa és molt llarga i es pot activar més ràpid perquè "ocupa" més). -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+	<title>PRÀCTICA</title>
+	<meta name="description" content="PR by Núria Prat">
+    <link rel="stylesheet" href="Recursos/style.css">
+</head>
+
+<body>
+	<div id="pagina">
+		<div id="header">
+			<h1>EXPOSICIÓ DE RELLOTGES</h1>
+		</div>
+		<div id="VRarea">
+			<iframe id="vr1" src="entrada.html"></iframe>
+			<div id="go" onClick="javascript:document.location='entrada.html'"></div>
+		</div>
+		<div id="text-index">
+			<p>Cliqueu les ulleres per fer-ho més immersiu.</p>
+		</div>
+	</div>
+
+    <footer>
+        <a href="webgrafia.html">Webgrafia</a>
+		<p>CC-BY-NC</p>
+    </footer>
+</body>
+
+</html>

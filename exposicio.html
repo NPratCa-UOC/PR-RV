@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Exposició</title>
+    <meta name="description" content="PR by Núria Prat">
+    <script src="https://aframe.io/releases/0.6.1/aframe.min.js"></script>
+    <!-- Script generat amb Claude per poder visualitzar correctament el rellotge de corda -->
+    <script>AFRAME.registerComponent('doble-cara', {
+            init: function () {
+                var el = this.el;
+
+                function arreglar() {
+                    var modelo = el.getObject3D('mesh');
+
+                    if (!modelo) return;
+                    modelo.traverse(function (nodo) {
+                        if (!nodo.isMesh) return;
+                        var mats = [].concat(nodo.material.materials || nodo.material);
+
+                        mats.forEach(function (m) {
+                            m.side = THREE.DoubleSide;
+
+                            if (m.name === 'glass') {
+                                m.transparent = true;
+                                m.opacity = 0.2;
+                                m.depthWrite = false;
+                            }
+                            m.needsUpdate = true;
+                        });
+                    });
+                }
+                el.addEventListener('model-loaded', arreglar);
+                arreglar();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <a-scene>
+        <a-assets>
+            <img id="exposicio" src="Recursos/expoGallery3.png">
+            <img id="imgPortal" src="Recursos/entradaPortal.png">
+            <img id="imgRellotge1" src="Recursos/engranatgesPendol.jpg">
+            <img id="imgRellotge2" src="Recursos/pecesPendol.jpg">
+            <img id="imgRellotge3" src="Recursos/cucoCucut.jpg">
+            <img id="imgRellotge4" src="Recursos/pesCucut.png">
+            <video id="mecanCordaVideo" preload="auto" playsinline muted crossorigin="anonymous" src="Recursos/mecanCorda.mp4"></video> 
+            <a-asset-item id="PendolRellotge" src="Recursos/Rellotge_Pendol2.obj"></a-asset-item>
+            <a-asset-item id="PendolRellotge-mtl" src="Recursos/Rellotge_Pendol2_.mtl"></a-asset-item>
+            <a-asset-item id="CordaRellotge" src="Recursos/Rellotge_Corda2.obj"></a-asset-item>
+            <a-asset-item id="CordaRellotge-mtl" src="Recursos/Rellotge_Corda2.mtl"></a-asset-item>
+            <a-asset-item id="CucutRellotge" src="Recursos/Rellotge_Cucut_2.obj"></a-asset-item> <!-- Obj generat per Claude, ja que el que tenia pesava gairebé 50Mb i no el
+            podia penjar a Github. Es va provar manualment, però seguia pesant massa i em generava errors a la web, com que el cursor no sortia i al rellotge l'hi faltaven parts.
+            L'ha generat a partir de l'arxiu de Blender. S'ha comprovat i funciona perfectament. -->
+            <a-asset-item id="CucutRellotge-mtl" src="Recursos/Rellotge_Cucut_2.mtl"></a-asset-item>
+        </a-assets>
+
+        <a-sky id="escena1" radius="10" src="#exposicio"></a-sky>
+
+
+        <!-- RELLOTGE DE PÈNDOL -->
+        <a-entity id="contenidor-PendolRellotge">
+            <a-box id="detectorRellotge" position="8.5 1.5 0" width="2" height="0" depth="2"
+                material="opacity: 0">
+                <!-- Apropar el rellotge -->
+                <a-animation attribute="position" begin="mouseenter" dur="2800" to="3 -0.5 0">
+                </a-animation>
+                <!-- Tornar a la posició inicial -->
+                <a-animation attribute="position" begin="mouseleave" dur="2800" to="8.5 1.5 0">
+                </a-animation>
+
+                <!-- Rellotge de pèndol -->
+                <a-entity obj-model="obj: #PendolRellotge; mtl: #PendolRellotge-mtl" position="-0.6 0 0"
+                    rotation="0 270 0" scale="5 5 5">
+                    <!-- Gir del rellotge -->
+                    <a-animation attribute="rotation" begin="mouseenter" dur="10000" from="0 270 0" to="0 990 0"
+                        easing="linear">
+                    </a-animation>
+                    <!-- Retorna a l'angle inicial -->
+                    <a-animation attribute="rotation" begin="mouseleave" dur="5000" to="0 270 0" easing="ease-out">
+                    </a-animation>
+                </a-entity> <!-- AndreiVNK (2021) -->
+                <!-- Primer rellotge posat. S'ha modificat els arxius originals perquè no sortia com havia de sortir (les textures). Després de retocar i exportar
+                moltes vegades s'ha aconseguit que es vegi bé (sense l'animació del pèndol, i amb el defecte de les agulles). Gemini va proposar fer uns petits canvis
+                al codi del .mtl, els que van fer que es veiés bé. També es van exportar els arxius de textures perquè no es perdés i quedés ben lligat tot.
+                És una representació en 3D d'un rellotge de paret de corda amb pèndol. -->
+
+                <!-- INFORMACIÓ ESQUERRA -->
+                <!-- Informació recopilada i inspirada en un rellotge real venut (enllaç d'instagram), ja que estèticament hi té una retirada. -->
+                <a-entity id="infoEsquerra" position="2.5 0.75 -3" rotation="0 -68 0">
+                    <a-plane width="2.5" height="3" color="#ffffff">
+                        <a-text value="TIPOLOGIA: Rellotge de corda amb pendol. (model 3D de referencia)"
+                            color="#000000" position="-1.17 1.15 0.05" scale="1.1 1.1 1.1" width="2.3"
+                            wrap-count="32"></a-text>
+                        <a-text
+                            value="EPOCA FABRICACIO: Principis segle XX ( aprox. 1930-1940, com a referencia estilistica)."
+                            color="#000000" position="-1.17 0.654 0.05" scale="1.1 1.1 1.1" width="2.2"
+                            wrap-count="32"></a-text>
+                        <a-text value="LLOC ORIGEN: Europa Central (principalment Alemanya)." color="#000000"
+                            position="-1.17 0.188 0.05" scale="1.1 1.1 1.1" width="2.3" wrap-count="32"></a-text>
+                        <a-text
+                            value="FABRICANT: Sense segell. Inspirat en models classics de Junghans, Gustav Becker o Kienzle."
+                            color="#000000" position="-1.17 -0.31 0.05" scale="1.1 1.1 1.1" width="2.3"
+                            wrap-count="32"></a-text>
+                        <a-text
+                            value="MATERIALS: Fusta fosca de noguera o roure, detalls de llauto, vidre i esfera amb numeros arabics."
+                            color="#000000" position="-1.17 -0.86 0.05" scale="1.1 1.1 1.1" width="2.2"
+                            wrap-count="32"></a-text>
+                    </a-plane>
+                </a-entity>
+
+                <!-- INFORMACIÓ DRETA -->
+                <a-entity id="infoDreta" position="2.5 0.75 3" rotation="0 -120 0">
+                    <a-plane width="2.5" height="3" material="opacity: 0">
+                        <!-- imatge engranatges -->
+                        <a-image src="#imgRellotge1" position="0.025 2.5 0.2" width="2.5" height="3.33"></a-image>
+                        <!-- imatge peces -->
+                        <a-image src="#imgRellotge2" position="0.025 -1 0.2" width="2.5" height="3.33"></a-image>
+                    </a-plane>
+                </a-entity>
+            </a-box>
+        </a-entity>
+
+
+        <!-- RELLOTGE DE CORDA -->
+        <a-entity id="contenidor-CordaRellotge">
+            <a-box id="detectorRellotge2" position="7.5 2.5 -5" width="2" height="0" depth="2"
+                material="opacity: 0">
+                <!-- Apropar el rellotge -->
+                <a-animation attribute="position" begin="mouseenter" dur="2800" to="2 1.5 -1.25">
+                </a-animation>
+                <!-- Tornar a la posició inicial -->
+                <a-animation attribute="position" begin="mouseleave" dur="2800" to="7.5 2.5 -5">
+                </a-animation>
+
+                <!-- Rellotge de corda -->
+                <a-entity obj-model="obj: #CordaRellotge; mtl: #CordaRellotge-mtl" doble-cara position="-0.49 0.2 0.34"
+                    rotation="0 35 0" scale="0.5 0.5 0.5">
+                    <!-- Gir del rellotge -->
+                    <a-animation attribute="rotation" begin="mouseenter" dur="9000" from="0 35 0" to="0 750 0"
+                        easing="linear">
+                    </a-animation>
+                    <!-- Retorna a l'angle inicial -->
+                    <a-animation attribute="rotation" begin="mouseleave" dur="5000" to="0 35 0" easing="ease-out">
+                    </a-animation>
+                </a-entity> <!-- archived6216 (2020) -->
+                <!-- Segon rellotge posat. Havent modificat alguns paràmetres prèviament, per evitar els errors passats, van sorgir igual. Després de passar el codi i
+                revisar els editales moltes vegades, es va passar l'arxiu a Claude, per veure si trovaba l'error. Va trobar l'error i el va solucionar (una cosa molt simple
+                que no hagués sabut fer).-->
+
+                <!-- INFORMACIÓ ESQUERRA -->
+                <!-- Informació recopilada i inspirada en un rellotge real venut (enllaç de antiguedades), ja que estèticament hi té una retirada i és del mateix autor. -->
+                <a-entity id="infoEsquerra" position="0.48 -0.2 -3.7" rotation="0 -33 0">
+                    <a-plane width="2.5" height="3" color="#ffffff">
+                        <a-text value="TIPOLOGIA: Rellotge de paret antic amb pendol. (model 3D de referencia)"
+                            color="#000000" position="-1.17 1.15 0.05" scale="1.1 1.1 1.1" width="2.2"
+                            wrap-count="32"></a-text>
+                        <a-text value="EPOCA FABRICACIO: Segle XIX, principis segle XX, com a referencia estilistica."
+                            color="#000000" position="-1.17 0.654 0.05" scale="1.1 1.1 1.1" width="2.1"
+                            wrap-count="32"></a-text>
+                        <a-text value="LLOC ORIGEN: Alemanya (Friburg / Selva Negra)" color="#000000"
+                            position="-1.17 0.188 0.05" scale="1.1 1.1 1.1" width="2.3" wrap-count="32"></a-text>
+                        <a-text value="FABRICANT: Gustav Becker" color="#000000" position="-1.17 -0.31 0.05"
+                            scale="1.1 1.1 1.1" width="2.3" wrap-count="32"></a-text>
+                        <a-text
+                            value="MATERIALS: Fusta clara de noguera, detalls de llauto, vidre i esfera amb numeros romans esmaltats."
+                            color="#000000" position="-1.17 -0.86 0.05" scale="1.1 1.1 1.1" width="2.2"
+                            wrap-count="32"></a-text>
+                    </a-plane>
+                </a-entity>
+
+                <!-- INFORMACIÓ DRETA -->
+                <a-entity id="infoDreta" position="3.77 -0.2 1.35" rotation="0 -85 0">
+                    <a-plane width="2.5" height="3" material="opacity: 0">
+                        <!-- Vídeo del mecanisme, de creació pròpia, perquè aquest s'assemblava força a un dels que tinc a casa -->
+                        <a-video id="vidMecanCorda" src="#mecanCordaVideo" position="0.025 0 0.22" width="2.4"
+                            height="3.2"></a-video> <!-- Prat, Núria (2026) -->
+                    </a-plane>
+                </a-entity>
+            </a-box>
+        </a-entity>
+
+
+        <!-- RELLOTGE DE CUCUT -->
+        <a-entity id="contenidor-CucutRellotge">
+            <a-box id="detectorRellotge3" position="7.5 2.12 5" width="2" height="0" depth="2"
+                material="opacity: 0">
+                <!-- Apropar el rellotge -->
+                <a-animation attribute="position" begin="mouseenter" dur="2800" to="2.3 1.2 1.2">
+                </a-animation>
+                <!-- Tornar a la posició inicial -->
+                <a-animation attribute="position" begin="mouseleave" dur="2800" to="7.5 2.12 5">
+                </a-animation>
+
+                <!-- Rellotge de cucut -->
+                <a-entity obj-model="obj: #CucutRellotge; mtl: #CucutRellotge-mtl" position="-0.6 0.2 0"
+                    rotation="0 -35 0" scale="0.1 0.1 0.1">
+                    <!-- Gir del rellotge -->
+                    <a-animation attribute="rotation" begin="mouseenter" dur="12000" from="0 -35 0" to="0 680 0"
+                        easing="linear">
+                    </a-animation>
+                    <!-- Retorna a l'angle inicial -->
+                    <a-animation attribute="rotation" begin="mouseleave" dur="5000" to="0 -35 0" easing="ease-out">
+                    </a-animation>
+                </a-entity> <!-- 3D_Garbage (2025) -->
+                <!-- Tercer rellotge posat. Aquest arxiu també es va haver de modificar una mica les imatges de les textures. Alguns colors d'alguns elements com el de la porta del cucut
+                el cercle amb els números i el color dels números i les fletxetes es va haver de modificar perquè no sortien, no es visualitzaven correctament, o fosc o clar. Així que es
+                va retocar i es va deixar més simple perquè es pogués veure bé. -->
+
+                <!-- INFORMACIÓ ESQUERRA -->
+                <!-- Informació recopilada i inspirada en rellotges de cucut (enllaç de viquipèdia i Haus der 1000 Uhren), ja que hi té una retirada y comparteixen el mecanisme de pesos. -->
+                <a-entity id="infoEsquerra" position="3.2 0.01 -1.1" rotation="0 -95 0">
+                    <a-plane width="2.5" height="3" color="#ffffff">
+                        <a-text
+                            value="TIPOLOGIA: Rellotge de cucut mecanic amb pendol i pesos de pinya. (model 3D de referencia)"
+                            color="#000000" position="-1.17 1.15 0.05" scale="1.1 1.1 1.1" width="2.1"
+                            wrap-count="32"></a-text>
+                        <a-text
+                            value="EPOCA FABRICACIO: Actualitat, recreant l'estil tradicional dels segles XVIII-XIX (referencia estilistica)."
+                            color="#000000" position="-1.17 0.654 0.05" scale="1.1 1.1 1.1" width="2.1"
+                            wrap-count="32"></a-text>
+                        <a-text value="LLOC ORIGEN: Alemanya (Selva Negra / Schonach, Triberg)." color="#000000"
+                            position="-1.17 0.188 0.05" scale="1.1 1.1 1.1" width="2.2" wrap-count="32"></a-text>
+                        <a-text
+                            value="FABRICANT: Sense segell visible al 3D (ref. estilistica Selva Negra / Gerhard Schwer)."
+                            color="#000000" position="-1.17 -0.31 0.05" scale="1.1 1.1 1.1" width="2.2"
+                            wrap-count="32"></a-text>
+                        <a-text
+                            value="MATERIALS: Fusta de tell fosca, pesos en forma de pinya, cadenes i agulles daurades."
+                            color="#000000" position="-1.17 -0.86 0.05" scale="1.1 1.1 1.1" width="2.2"
+                            wrap-count="32"></a-text>
+                    </a-plane>
+                </a-entity>
+
+                <!-- INFORMACIÓ DRETA -->
+                <a-entity id="infoDreta" position="-0.1 0.12 4" rotation="0 -147 0">
+                    <a-plane width="2.5" height="3" material="opacity: 0">
+                        <!-- imatge engranatges -->
+                        <a-image src="#imgRellotge3" position="0.025 2.5 0.2" width="2.5" height="1.4"></a-image>
+                        <!-- imatge peces -->
+                         <a-text value="Troba l'enllas del video a la Webgrafia"
+                            color="#000000" position="-1.124 0.71 1.5" scale="0.5 0.5 0.5"></a-text>
+                        <a-image src="#imgRellotge4" position="0.025 -1 0.2" width="2.5" height="3.33"></a-image>
+                    </a-plane>
+                </a-entity>
+            </a-box>
+        </a-entity>
+
+
+        <!-- PORTAL -->
+        <a-link href="entrada.html" title="ENTRADA" image="#imgPortal" peekMode="false" rotation="0 -90 0"
+            position="-7 1 0"> </a-link>
+
+        <a-camera rotation="0 -90 0">
+            <a-cursor color="#0000FF"></a-cursor>
+        </a-camera>
+    </a-scene>
+
+
+    <!-- Script generat per Gemini per poder reproduir el vídeo del Rellotge de Corda quan s'apropa el rellotge a nosaltres, es para quan s'aparta
+    i torna a començar quan tornem a passar-hi per sobre. Tot per tal de no haver de posar un botó -->
+    <script>
+        (function () {
+            const detector = document.querySelector('#detectorRellotge2');
+            const video = document.querySelector('#mecanCordaVideo');
+            if (!detector || !video) return;
+
+            let jaReproduit = false;
+
+            detector.addEventListener('mouseenter', () => {
+                if (jaReproduit) return;
+                jaReproduit = true;
+                video.currentTime = 0;
+                video.play().catch(() => { });
+            });
+
+            detector.addEventListener('mouseleave', () => {
+                video.pause();
+                video.currentTime = 0; //Torna a l'inici
+                jaReproduit = false;   //El torna a reproduir en el proper hover
+            });
+        })();
+    </script>
+</body>
+
+</html>

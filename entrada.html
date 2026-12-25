@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Entrada</title>
+    <meta name="description" content="PR by Núria Prat">
+    <script src="https://aframe.io/releases/0.6.1/aframe.min.js"></script>
+</head>
+
+<body>
+    <a-scene>
+        <a-assets>
+            <img id="entrada" src="Recursos/entradaGallery2.png">
+            <img id="imgPortal" src="Recursos/expoPortal.png">
+            <img id="boxTexture" src="Recursos/marbre_bancs.jpg"> <!-- North_Studio (2017) -->
+
+            <a-asset-item id="faristol" src="Recursos/Faristol.obj"></a-asset-item>
+            <a-asset-item id="faristol-mtl" src="Recursos/Faristol.mtl"></a-asset-item>
+        </a-assets>
+
+        <a-sky id="escena1" radius="10" src="#entrada"></a-sky>
+
+        <!-- FARISTOL -->
+        <a-entity obj-model="obj: #faristol; mtl: #faristol-mtl" position="-0.35 -0.35 -0.8" rotation="0 -195 0"
+            scale="-0.1 0.1 -0.1"></a-entity> <!-- dayoung.ko (2022) -->
+
+        <!-- INFO FARISTOL -->
+        <!-- Subtítol -->
+        <a-text value="PETITA EXPOSICIO VIRTUAL" position="-0.7 1.284 -0.82" rotation="-32.54 22.57 1.26"
+            color="#806443" width="1">
+        </a-text>
+
+        <!-- Títol -->
+        <a-text value="Benvinguts al petit museu de rellotges antics de paret" position="-0.83 1.15 -0.8" rotation="-47.32 24.18 0.52"
+            color="#493729" width="0.9" wrap-count="23">
+        </a-text>
+
+        <!-- Linia separadora -->
+        <a-box position="-0.39 1.078 -0.85" rotation="11.35 25 1.26" width="0.7" height="0.008" depth="0.005" color="#BBA98F">
+        </a-box>
+
+        <!-- Primer paràgraf -->
+        <a-text
+            value="Us convidem a endinsar-vos en el fascinant mon dels rellotges antics de paret, peces que combinen historia, artesania i enginy."
+            position="-0.736 1 -0.52" rotation="-52.13 25.1 0.34" color="#493729" width="1.05" wrap-count="32">
+        </a-text>
+
+        <!-- Segon paràgraf -->
+        <a-text
+            value="Descobriu els seus mecanismes, observeu-ne els detalls i exploreu les diferents peces de l'exposicio."
+            position="-0.68 0.82 -0.38" rotation="-52.08 24.75 0.7" color="#493729" width="1.05" wrap-count="32">
+        </a-text>
+
+        <!-- BANCS -->
+        <a-box position="-2.84 -2.8 7.77" rotation="1.66 -4.6 2.35" scale="3.5 1.5 1" src="#boxTexture"></a-box>
+        <a-box position="2.4 -2.8 7.77" rotation="2.063 9 -0.06" scale="3.5 1.5 1" src="#boxTexture"></a-box>
+        <a-box position="-2.84 -2.8 -7.77" rotation="1.66 -4.6 2.35" scale="3.5 1.5 1" src="#boxTexture"></a-box>
+        <a-box position="2.4 -2.8 -7.77" rotation="2.063 9 -0.06" scale="3.5 1.5 1" src="#boxTexture"></a-box>
+
+        <!-- PORTAL -->
+        <a-link href="exposicio.html" title="EXPOSICIO" image="#imgPortal" peekMode="false" rotation="0 -90 0"
+            position="-7 1 0" scale="1.2 1.2 1.2"></a-link>
+
+        <a-camera rotation="0 90 0">
+            <a-cursor color="#0000FF"></a-cursor>
+        </a-camera>
+    </a-scene>
+</body>
+
+</html>
